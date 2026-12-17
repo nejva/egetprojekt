@@ -1,21 +1,35 @@
 // use prisma-8
 
-model User {
-  id        Int                @id @default(autoincrement())
-  email     String             @unique
-  username  String?
-  name      String?
-  posts     Post[]
-  createdAt DateTime           @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
+model Wishlist {
+  id        String      @unique @id @onCreate(uuid())
+  name      String
+  items     Item[]  
+  user      User      @relation(fields:[userId], references:[id], onDelete:Cascade)
+  userId    String
 }
 
-model Post {
-  id        Int                @id @default(autoincrement())
-  title     String
-  content   String?
-  author    User               @relation(fields: [authorId], references: [id])
-  authorId  Int
-  createdAt DateTime           @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
+model Item {
+  id        String      @unique @id @default(autoincrement())
+  text      String
+  wishlist     Wishlist    @relation(fields:[wishlistId], references:[id], onDelete:Cascade)
+  wishlistId   String
+  imageUrl     String?
+}
+
+model User {
+  id            String      @unique @id @default(autoincrement())
+  passwordHash  String
+  username      String
+  sessions      Session[]
+  avatarUrl     String?
+  wishlist      Wishlist[]
+}
+
+model Session {
+  id        String   @id @onCreate(uuid())
+  tokenHash String   @unique
+  user      User     @relation(fields: [userid], references: [id], onDelete: Cascade)
+  userid    String
+  expiresAt DateTime
+  createdAt DateTime  @default(now())
 }
