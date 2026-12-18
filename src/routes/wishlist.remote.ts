@@ -23,6 +23,10 @@ export const addWishlists = form(
         if(!user)
             return error(401, "inte inloggad");
 
+        const wishlists = await db.orm.public.Wishlist.where({userId: user.id}).first();
+        if(wishlists)
+            return{error:"du har redan skapat en önskelista!"}
+
         await db.orm.public.Wishlist.create({name: user?.username + "'s önskelista", userId: user.id})
         eventEmitter.emit("wishlist");
     },

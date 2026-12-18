@@ -35,4 +35,7 @@
 
 <form {...addWishlists}>
     <button>lägg till</button>
+    {#if addWishlists.result?.error}
+        <p>{addWishlists.result.error}</p>
+    {/if}
 </form>
