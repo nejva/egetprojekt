@@ -34,5 +34,5 @@
 </ul>
 
 <form {...addWishlists}>
-    <button>lägg till önskelista</button>
+    <button>lägg till</button>
 </form>

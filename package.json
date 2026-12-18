@@ -17,6 +17,7 @@
     "contract:emit": "prisma contract emit"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@prisma/cli-engine": "^0.10.0",
     "@sveltejs/adapter-auto": "^8.0.1",
     "@sveltejs/kit": "^3.2.0",

@@ -8,8 +8,8 @@
         <p>{login.result.error}</p>
     {/if}
     
-    <input {...login.fields.username.as("text")}>
-    <input {...login.fields._password.as("password")}>
+    <input {...login.fields.username.as("text")} data-testid="username" />
+    <input {...login.fields._password.as("password")} data-testid="password" />
     <button>login</button>
 </form>
 <a href="/register">registrera</a>
